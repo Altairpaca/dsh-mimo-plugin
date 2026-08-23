@@ -140,7 +140,7 @@ window.__ModuleLoader__.load({
 			return React.createElement("div", { style: { maxWidth: 600, padding: "4px 0" } },
 				React.createElement("div", { style: { fontSize: 16, fontWeight: 600, margin: "0 0 4px" } }, "小米 MiMo"),
 				React.createElement("div", { style: { fontSize: 12, opacity: 0.7, marginBottom: 10 } }, "原生工具：mimo_web_search / mimo_understand_image / mimo_understand_audio / mimo_transcribe_audio / mimo_understand_video / mimo_tts / mimo_design_voice / mimo_clone_voice。首次使用请填写 API Key 并保存。"),
-				loading ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…”)
+				loading ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…")
 					: React.createElement("div", null,
 						React.createElement(StatusLine, { cfg: cfg }),
 						React.createElement(MimoForm, { cfg: cfg, onSaved: setCfg })
