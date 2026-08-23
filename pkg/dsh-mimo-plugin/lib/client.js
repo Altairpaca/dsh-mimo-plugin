@@ -39,18 +39,30 @@ window.__ModuleLoader__.load({
 
 		function MimoForm(props) {
 			var cfg = props.cfg || {};
-			var key = React.useState("");
-			var baseUrl = React.useState(cfg.baseUrl || "");
-			var searchModel = React.useState(cfg.searchModel || "");
-			var visionModel = React.useState(cfg.visionModel || "");
-			var ttsModel = React.useState(cfg.ttsModel || "");
-			var voiceDesignModel = React.useState(cfg.voiceDesignModel || "");
-			var voiceCloneModel = React.useState(cfg.voiceCloneModel || "");
-			var asrModel = React.useState(cfg.asrModel || "");
-			var outputDir = React.useState(cfg.outputDir || "");
-			var busy = React.useState(false);
-			var msg = React.useState("");
-			var setKey = key[1], setBaseUrl = baseUrl[1], setSearchModel = searchModel[1], setVisionModel = visionModel[1], setTtsModel = ttsModel[1], setVoiceDesignModel = voiceDesignModel[1], setVoiceCloneModel = voiceCloneModel[1], setAsrModel = asrModel[1], setOutputDir = outputDir[1], setBusy = busy[1], setMsg = msg[1];
+			var states = {
+				setKey: React.useState(""),
+				setBaseUrl: React.useState(cfg.baseUrl || ""),
+				setSearchModel: React.useState(cfg.searchModel || ""),
+				setVisionModel: React.useState(cfg.visionModel || ""),
+				setTtsModel: React.useState(cfg.ttsModel || ""),
+				setVoiceDesignModel: React.useState(cfg.voiceDesignModel || ""),
+				setVoiceCloneModel: React.useState(cfg.voiceCloneModel || ""),
+				setAsrModel: React.useState(cfg.asrModel || ""),
+				setOutputDir: React.useState(cfg.outputDir || ""),
+				setBusy: React.useState(false),
+				setMsg: React.useState("")
+			};
+			var key = states.setKey[0], setKey = states.setKey[1];
+			var baseUrl = states.setBaseUrl[0], setBaseUrl = states.setBaseUrl[1];
+			var searchModel = states.setSearchModel[0], setSearchModel = states.setSearchModel[1];
+			var visionModel = states.setVisionModel[0], setVisionModel = states.setVisionModel[1];
+			var ttsModel = states.setTtsModel[0], setTtsModel = states.setTtsModel[1];
+			var voiceDesignModel = states.setVoiceDesignModel[0], setVoiceDesignModel = states.setVoiceDesignModel[1];
+			var voiceCloneModel = states.setVoiceCloneModel[0], setVoiceCloneModel = states.setVoiceCloneModel[1];
+			var asrModel = states.setAsrModel[0], setAsrModel = states.setAsrModel[1];
+			var outputDir = states.setOutputDir[0], setOutputDir = states.setOutputDir[1];
+			var busy = states.setBusy[0], setBusy = states.setBusy[1];
+			var msg = states.setMsg[0], setMsg = states.setMsg[1];
 
 			React.useEffect(function () {
 				var c = props.cfg || {};
@@ -71,15 +83,15 @@ window.__ModuleLoader__.load({
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({
-						apiKey: key[0].trim() ? key[0].trim() : null,
-						baseUrl: baseUrl[0].trim() || null,
-						searchModel: searchModel[0].trim() || null,
-						visionModel: visionModel[0].trim() || null,
-						ttsModel: ttsModel[0].trim() || null,
-						voiceDesignModel: voiceDesignModel[0].trim() || null,
-						voiceCloneModel: voiceCloneModel[0].trim() || null,
-						asrModel: asrModel[0].trim() || null,
-						outputDir: outputDir[0].trim() || null
+						apiKey: key.trim() ? key.trim() : null,
+						baseUrl: baseUrl.trim() || null,
+						searchModel: searchModel.trim() || null,
+						visionModel: visionModel.trim() || null,
+						ttsModel: ttsModel.trim() || null,
+						voiceDesignModel: voiceDesignModel.trim() || null,
+						voiceCloneModel: voiceCloneModel.trim() || null,
+						asrModel: asrModel.trim() || null,
+						outputDir: outputDir.trim() || null
 					})
 				})
 					.then(function (r) { return r.json(); })
@@ -91,29 +103,32 @@ window.__ModuleLoader__.load({
 					.finally(function () { setBusy(false); });
 			}
 
-			var btn = { padding: "7px 14px", borderRadius: 6, border: "none", background: "rgba(128,128,128,0.18)", color: "inherit", cursor: busy[0] ? "wait" : "pointer", fontSize: 13 };
+			var btn = { padding: "7px 14px", borderRadius: 6, border: "none", background: "rgba(128,128,128,0.18)", color: "inherit", cursor: busy ? "wait" : "pointer", fontSize: 13 };
 
 			return React.createElement("div", { style: { maxWidth: 560 } },
-				React.createElement(Field, { label: "MiMo API Key（小米大模型开放平台，需开通 mimo-v2.5 系列）", value: key[0], type: "password", placeholder: cfg.configured ? "已保存 " + (cfg.keyMasked || "") + " —— 留空保持不变" : "粘贴你的 API Key", onChange: setKey }),
-				React.createElement(Field, { label: "Base URL", value: baseUrl[0], placeholder: "https://api.xiaomimimo.com/v1", onChange: setBaseUrl }),
-				React.createElement(Field, { label: "搜索模型", value: searchModel[0], placeholder: "mimo-v2.5-pro", onChange: setSearchModel }),
-				React.createElement(Field, { label: "视觉/音频/视频模型", value: visionModel[0], placeholder: "mimo-v2.5", onChange: setVisionModel }),
-				React.createElement(Field, { label: "语音转写模型(ASR)", value: asrModel[0], placeholder: "mimo-v2.5-asr", onChange: setAsrModel }),
-				React.createElement(Field, { label: "语音合成模型", value: ttsModel[0], placeholder: "mimo-v2.5-tts", onChange: setTtsModel }),
-				React.createElement(Field, { label: "音色设计模型", value: voiceDesignModel[0], placeholder: "mimo-v2.5-tts-voicedesign", onChange: setVoiceDesignModel }),
-				React.createElement(Field, { label: "音色克隆模型", value: voiceCloneModel[0], placeholder: "mimo-v2.5-tts-voiceclone", onChange: setVoiceCloneModel }),
-				React.createElement(Field, { label: "默认输出目录", value: outputDir[0], placeholder: "留空 = 工作区根目录", hint: "TTS / 音色设计 / 音色克隆生成的音频保存到该目录（绝对路径或工作区相对路径）", onChange: setOutputDir }),
+				React.createElement(Field, { label: "MiMo API Key（小米大模型开放平台，需开通 mimo-v2.5 系列）", value: key, type: "password", placeholder: cfg.configured ? "已保存 " + (cfg.keyMasked || "") + " —— 留空保持不变" : "粘贴你的 API Key", onChange: setKey }),
+				React.createElement(Field, { label: "Base URL", value: baseUrl, placeholder: "https://api.xiaomimimo.com/v1", onChange: setBaseUrl }),
+				React.createElement(Field, { label: "搜索模型", value: searchModel, placeholder: "mimo-v2.5-pro", onChange: setSearchModel }),
+				React.createElement(Field, { label: "视觉/音频/视频模型", value: visionModel, placeholder: "mimo-v2.5", onChange: setVisionModel }),
+				React.createElement(Field, { label: "语音转写模型(ASR)", value: asrModel, placeholder: "mimo-v2.5-asr", onChange: setAsrModel }),
+				React.createElement(Field, { label: "语音合成模型", value: ttsModel, placeholder: "mimo-v2.5-tts", onChange: setTtsModel }),
+				React.createElement(Field, { label: "音色设计模型", value: voiceDesignModel, placeholder: "mimo-v2.5-tts-voicedesign", onChange: setVoiceDesignModel }),
+				React.createElement(Field, { label: "音色克隆模型", value: voiceCloneModel, placeholder: "mimo-v2.5-tts-voiceclone", onChange: setVoiceCloneModel }),
+				React.createElement(Field, { label: "默认输出目录", value: outputDir, placeholder: "留空 = 工作区根目录", hint: "TTS / 音色设计 / 音色克隆生成的音频保存到该目录（绝对路径或工作区相对路径）", onChange: setOutputDir }),
 				React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", marginTop: 12 } },
-					React.createElement("button", { onClick: onSave, disabled: busy[0], style: btn }, busy[0] ? "保存中…" : "保存设置"),
-					msg[0] ? React.createElement("span", { style: { fontSize: 12, opacity: 0.85 } }, msg[0]) : null
+					React.createElement("button", { onClick: onSave, disabled: busy, style: btn }, busy ? "保存中…" : "保存设置"),
+					msg ? React.createElement("span", { style: { fontSize: 12, opacity: 0.85 } }, msg) : null
 				)
 			);
 		}
 
 		function MimoSection() {
-			var cfg = React.useState(null);
-			var loading = React.useState(true);
-			var setCfg = cfg[1], setLoading = loading[1];
+			var states = {
+				cfg: React.useState(null),
+				loading: React.useState(true)
+			};
+			var cfg = states.cfg[0], setCfg = states.cfg[1];
+			var loading = states.loading[0], setLoading = states.loading[1];
 			React.useEffect(function () {
 				var alive = true;
 				fetch(statusUrl())
@@ -125,10 +140,10 @@ window.__ModuleLoader__.load({
 			return React.createElement("div", { style: { maxWidth: 600, padding: "4px 0" } },
 				React.createElement("div", { style: { fontSize: 16, fontWeight: 600, margin: "0 0 4px" } }, "小米 MiMo"),
 				React.createElement("div", { style: { fontSize: 12, opacity: 0.7, marginBottom: 10 } }, "原生工具：mimo_web_search / mimo_understand_image / mimo_understand_audio / mimo_transcribe_audio / mimo_understand_video / mimo_tts / mimo_design_voice / mimo_clone_voice。首次使用请填写 API Key 并保存。"),
-				loading[0] ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…")
+				loading ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…")
 					: React.createElement("div", null,
-						React.createElement(StatusLine, { cfg: cfg[0] }),
-						React.createElement(MimoForm, { cfg: cfg[0], onSaved: setCfg })
+						React.createElement(StatusLine, { cfg: cfg }),
+						React.createElement(MimoForm, { cfg: cfg, onSaved: setCfg })
 					)
 			);
 		}
