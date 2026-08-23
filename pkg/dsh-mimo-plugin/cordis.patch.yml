@@ -1,0 +1,13 @@
+# @yyfather/dsh-mimo-plugin bundle patch.
+#
+# Applied over the dsh-web-app layer. Contributes ONE host row:
+# the plugin that registers the 8 MiMo tools (ctx.tools), the usage-rules
+# prompt section (ctx.systemPrompt), and the same-origin config routes
+# (GET /mimo-config/status, POST /mimo-config/save) the browser half uses.
+# The browser half loads through the `dsh.client` manifest in package.json.
+#
+# The row id is the local mount key; keep it distinct from other insert ids.
+
+- insert:
+    - id: dsh-mimo-plugin
+      name: '@yyfather/dsh-mimo-plugin'
