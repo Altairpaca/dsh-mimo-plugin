@@ -17,7 +17,7 @@
  *
  * The MiMo API is OpenAI-compatible (POST {base}/chat/completions) — invoked
  * through Node's global fetch; TTS audio comes back base64 and is written to
- * the resolved output directory by node:fs.
+ * the resolved output directory by node:fs (default: <workspace>/MiMo-Generate).
  */
 
 import fs from 'node:fs';
@@ -40,7 +40,7 @@ const USAGE_RULES = `MiMo 工具使用规则（音频优先，来自项目记忆
 1. 工具：mimo_web_search / mimo_understand_image / mimo_understand_audio / mimo_transcribe_audio / mimo_understand_video / mimo_tts / mimo_design_voice / mimo_clone_voice。
 2. 语音生成（用户意图：生成语音/读一段话/TTS/语音合成）：
    - 先用 ask_user_question 一次性收集参数（不要用文字逐条提问）：文本内容、音色、语速、音调、格式、保存位置；用户已明确给出的参数跳过对应问题。
-   - 收集完成后立即调用 mimo_tts，且必须显式传 output_dir（通常为工作区根目录），完成后必须报告输出文件路径。
+   - 收集完成后立即调用 mimo_tts，且必须显式传 output_dir（默认 <工作区>/MiMo-Generate），完成后必须报告输出文件路径。
    - 音色：冰糖(甜美女声/温柔治愈) 茉莉(清新女声/日常播报) 苏打(活力女声/轻松活泼) 白桦(沉稳男声/正式商务) mimo_default(通用) Mia/Chloe(英文女声) Milo/Dean(英文男声)。
    - 语速 0.5-2.0（默认 1.0）；音调 0.8-1.5（默认 1.0）；格式 mp3|wav（默认 mp3）。
    - 需要精确值时可让用户自定义输入。
@@ -95,7 +95,12 @@ function maskKey(k) {
   return k.length > 8 ? k.slice(0, 3) + '****' + k.slice(-4) : '****';
 }
 
-function publicView(cfg) {
+// Default output directory: <workspace root>/MiMo-Generate (falls back to CWD).
+function defaultOutputDir(workspaceRoot) {
+  return path.join(workspaceRoot || process.cwd(), 'MiMo-Generate');
+}
+
+function publicView(cfg, defaultDir) {
   const c = configOf(cfg);
   const view = {
     ok: true,
@@ -110,6 +115,7 @@ function publicView(cfg) {
     voiceCloneModel: c.voiceCloneModel,
     asrModel: c.asrModel,
     outputDir: c.outputDir,
+    defaultOutputDir: defaultDir || defaultOutputDir(process.cwd()),
   };
   view.configPath = configPath();
   return view;
@@ -466,7 +472,7 @@ function buildTools(getConfig) {
       },
       required: ['video'],
     }, 'understand_video'),
-    make('mimo_tts', '使用小米 MiMo 语音合成(TTS)朗读文本，保存为音频文件并返回路径。参数：text 要朗读的文本，voice 预设声线(冰糖|茉莉|苏打|白桦|mimo_default|Mia|Chloe|Milo|Dean)，speed 语速(0.5-2.0)，pitch 音调(0.8-1.5)，format mp3|wav，output_dir 输出目录(默认工作区)。', {
+    make('mimo_tts', '使用小米 MiMo 语音合成(TTS)朗读文本，保存为音频文件并返回路径。参数：text 要朗读的文本，voice 预设声线(冰糖|茉莉|苏打|白桦|mimo_default|Mia|Chloe|Milo|Dean)，speed 语速(0.5-2.0)，pitch 音调(0.8-1.5)，format mp3|wav，output_dir 输出目录(默认 <工作区>/MiMo-Generate)。', {
       type: 'object',
       properties: {
         text: { type: 'string', description: '要朗读的文本' },
@@ -474,7 +480,7 @@ function buildTools(getConfig) {
         speed: { type: 'number', description: '语速 0.5-2.0，默认 1.0' },
         pitch: { type: 'number', description: '音调 0.8-1.5，默认 1.0' },
         format: { type: 'string', enum: ['mp3', 'wav'], description: '输出格式，默认 mp3' },
-        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认工作区根目录；调用语音生成时必须显式传入' },
+        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认 <工作区>/MiMo-Generate；调用语音生成时必须显式传入' },
       },
       required: ['text'],
     }, 'synthesize_speech'),
@@ -486,7 +492,7 @@ function buildTools(getConfig) {
         speed: { type: 'number', description: '语速 0.5-2.0，默认 1.0' },
         pitch: { type: 'number', description: '音调 0.8-1.5，默认 1.0' },
         format: { type: 'string', enum: ['mp3', 'wav'], description: '输出格式，默认 mp3' },
-        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认工作区根目录；调用语音生成时必须显式传入' },
+        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认 <工作区>/MiMo-Generate；调用语音生成时必须显式传入' },
       },
       required: ['text'],
     }, 'design_voice'),
@@ -499,7 +505,7 @@ function buildTools(getConfig) {
         speed: { type: 'number', description: '语速 0.5-2.0，默认 1.0' },
         pitch: { type: 'number', description: '音调 0.8-1.5，默认 1.0' },
         format: { type: 'string', enum: ['mp3', 'wav'], description: '输出格式，默认 mp3' },
-        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认工作区根目录；调用语音生成时必须显式传入' },
+        output_dir: { type: 'string', description: '输出目录，绝对或相对路径，默认 <工作区>/MiMo-Generate；调用语音生成时必须显式传入' },
       },
       required: ['voice_sample', 'text'],
     }, 'clone_voice'),
@@ -523,9 +529,13 @@ async function apply(ctx) {
   // Config accessor used by tool execute closures.
   const getConfig = async () => {
     const cfg = configOf(loadRawConfig());
-    if (cfg.outputDir && !path.isAbsolute(cfg.outputDir) && workspaceRoot) {
-      cfg.outputDir = path.resolve(workspaceRoot, cfg.outputDir);
+    let od = cfg.outputDir;
+    if (!od) {
+      od = defaultOutputDir(workspaceRoot);
+    } else if (!path.isAbsolute(od) && workspaceRoot) {
+      od = path.resolve(workspaceRoot, od);
     }
+    cfg.outputDir = od;
     return cfg;
   };
 
@@ -546,7 +556,7 @@ async function apply(ctx) {
       path: '/mimo-config/status',
       handler(req, res) {
         try {
-          sendJson(res, 200, publicView(loadRawConfig()));
+          sendJson(res, 200, publicView(loadRawConfig(), defaultOutputDir(workspaceRoot)));
         } catch (err) {
           sendJson(res, 500, { ok: false, error: String((err && err.message) || err) });
         }
@@ -574,7 +584,7 @@ async function apply(ctx) {
           if (typeof a.asrModel === 'string' && a.asrModel.trim()) next.asrModel = a.asrModel.trim();
           if (typeof a.outputDir === 'string') next.outputDir = a.outputDir.trim();
           saveRawConfig(next);
-          sendJson(res, 200, publicView(next));
+          sendJson(res, 200, publicView(next, defaultOutputDir(workspaceRoot)));
         } catch (err) {
           sendJson(res, 400, { ok: false, error: String((err && err.message) || err) });
         }
