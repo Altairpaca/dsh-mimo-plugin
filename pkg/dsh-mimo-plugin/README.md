@@ -16,6 +16,7 @@ dsh plugin --profile desktop add "file:E:/studywork/DSHwork/plugins/mimo/pkg/dsh
 
 - 配置文件：`~/.dsh/mimo-config.json`（DSH_HOME 下，`apiKey` 明文只存本机）
 - 环境变量 `XIAOMI_API_KEY` 可作为密钥后备（未写入文件时生效）
+- **默认输出目录：`<工作区根目录>/MiMo-Generate`**（TTS / 音色设计 / 音色克隆生成的音频全部写入该子文件夹，自动创建；`outputDir` 留空即使用默认）
 - 相对路径（媒体参数 / output_dir）以工作区根目录为基准
 
 ## 结构

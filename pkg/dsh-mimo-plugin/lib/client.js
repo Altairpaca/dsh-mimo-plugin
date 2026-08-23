@@ -114,7 +114,7 @@ window.__ModuleLoader__.load({
 				React.createElement(Field, { label: "语音合成模型", value: ttsModel, placeholder: "mimo-v2.5-tts", onChange: setTtsModel }),
 				React.createElement(Field, { label: "音色设计模型", value: voiceDesignModel, placeholder: "mimo-v2.5-tts-voicedesign", onChange: setVoiceDesignModel }),
 				React.createElement(Field, { label: "音色克隆模型", value: voiceCloneModel, placeholder: "mimo-v2.5-tts-voiceclone", onChange: setVoiceCloneModel }),
-				React.createElement(Field, { label: "默认输出目录", value: outputDir, placeholder: "留空 = 工作区根目录", hint: "TTS / 音色设计 / 音色克隆生成的音频保存到该目录（绝对路径或工作区相对路径）", onChange: setOutputDir }),
+				React.createElement(Field, { label: "默认输出目录", value: outputDir, placeholder: "留空 = 默认输出目录", hint: "留空则保存到默认目录：TTS / 音色设计 / 音色克隆生成的音频写入 " + (cfg.defaultOutputDir || "<工作区>/MiMo-Generate") + "（绝对路径或工作区相对路径）", onChange: setOutputDir }),
 				React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", marginTop: 12 } },
 					React.createElement("button", { onClick: onSave, disabled: busy, style: btn }, busy ? "保存中…" : "保存设置"),
 					msg ? React.createElement("span", { style: { fontSize: 12, opacity: 0.85 } }, msg) : null
@@ -140,7 +140,7 @@ window.__ModuleLoader__.load({
 			return React.createElement("div", { style: { maxWidth: 600, padding: "4px 0" } },
 				React.createElement("div", { style: { fontSize: 16, fontWeight: 600, margin: "0 0 4px" } }, "小米 MiMo"),
 				React.createElement("div", { style: { fontSize: 12, opacity: 0.7, marginBottom: 10 } }, "原生工具：mimo_web_search / mimo_understand_image / mimo_understand_audio / mimo_transcribe_audio / mimo_understand_video / mimo_tts / mimo_design_voice / mimo_clone_voice。首次使用请填写 API Key 并保存。"),
-				loading ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…")
+				loading ? React.createElement("div", { style: { fontSize: 12, opacity: 0.6 } }, "加载中…”)
 					: React.createElement("div", null,
 						React.createElement(StatusLine, { cfg: cfg }),
 						React.createElement(MimoForm, { cfg: cfg, onSaved: setCfg })
