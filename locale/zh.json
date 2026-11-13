@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MiMo（小米）工具",
+    "description": "以小米 MiMo API 为后端的九个原生 Agent 工具：联网搜索、图片/音频/视频理解、ASR 转写、语音合成、音色设计、音色克隆与账号模型列表。在「设置 → MiMo」填写 API Key 与接入地址；密钥只保存在本机 ~/.dsh/mimo-config.json。长文本会自动分段并拼成单个音频文件，本地音频超过 4 分钟会先切块再转写（两者都需要 ffmpeg 以输出 MP3 或切分音频）。按量付费（sk-）与 Token Plan（tp-/ttp-）是两套独立接入，地址必须与 Key 前缀匹配。停用该 bundle 后九个工具与设置页一并消失，停用期间不会向小米接口发送任何内容。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

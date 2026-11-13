@@ -1,0 +1,65 @@
+{
+  "name": "@yyfather/dsh-mimo-plugin",
+  "version": "1.0.5",
+  "description": "MiMo (Xiaomi) tools as a DSH profile plugin: web search, image/audio/video understanding, ASR transcription (auto-chunked for long audio), TTS (auto-split and PCM-stitched for long text), voice design, voice cloning and model listing, with a Settings page for the API key, output directory and pay-as-you-go / Token Plan endpoints.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YYfather/dsh-mimo-plugin.git"
+  },
+  "homepage": "https://github.com/YYfather/dsh-mimo-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/YYfather/dsh-mimo-plugin/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "mimo",
+    "xiaomi",
+    "tts",
+    "asr",
+    "web-search",
+    "voice-cloning"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MiMo (Xiaomi) tools",
+    "description": "Nine native agent tools backed by Xiaomi's MiMo API: web search, image/audio/video understanding, ASR transcription, TTS, voice design, voice cloning, and account model listing. Fill the API key and endpoint in Settings → MiMo; the key is stored only in ~/.dsh/mimo-config.json on this host. Long text is split automatically and stitched into one audio file, and local audio longer than four minutes is chunked before transcription (both need ffmpeg to output MP3 or to split audio). Pay-as-you-go (sk-) and Token Plan (tp-/ttp-) endpoints are separate, and the URL must match the key prefix. Turning the bundle off removes all nine tools and the Settings page, and nothing is sent to Xiaomi while it is off.",
+    "detail": "docs/DETAIL.md"
+  }
+}
