@@ -12,10 +12,10 @@
 
 ```sh
 # 从 GitHub（仓库根目录就是包根目录）
-dsh plugin --profile desktop add github:YYfather/dsh-mimo-plugin
+dsh plugin --profile desktop add github:MaiMu/dsh-mimo-plugin
 
 # 从 npm
-dsh plugin --profile desktop add @yyfather/dsh-mimo-plugin
+dsh plugin --profile desktop add @maimu/dsh-mimo-plugin
 
 # 本地源码（开发态，profile 里是 junction）
 dsh plugin --profile desktop add "file:E:/studywork/DSHwork/plugins/mimo/dsh-mimo-plugin"

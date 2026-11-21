@@ -1,4 +1,4 @@
-# @yyfather/dsh-mimo-plugin bundle patch.
+# @maimu/dsh-mimo-plugin bundle patch.
 #
 # Applied over the dsh-web-app layer. Contributes ONE host row:
 # the plugin that registers the 8 MiMo tools (ctx.tools), the usage-rules
@@ -10,4 +10,4 @@
 
 - insert:
     - id: dsh-mimo-plugin
-      name: '@yyfather/dsh-mimo-plugin'
+      name: '@maimu/dsh-mimo-plugin'
